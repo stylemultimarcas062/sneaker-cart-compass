@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store architecture
+- Public store reads/writes go through server functions in src/lib/store.functions.ts using supabaseAdmin; prices are recomputed server-side from products so the browser never sets totals.
+- Admin pages use the browser Supabase client; RLS with has_role('admin') protects data. First signup becomes admin via trigger.
+- Carts sync per browser session id to `carts`; "abandoned" = open, non-empty, untouched for 1h (computed at read time, no cron).
+- Pixels (Meta, Google, TikTok) IDs live in `settings` and are injected client-side by components/store/Pixels.tsx; events via lib/tracking.ts.
+- Product images are URLs (public storage buckets are blocked in this workspace).

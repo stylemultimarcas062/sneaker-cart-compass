@@ -1,0 +1,76 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { priceItems } from "./store.server";
+import { cartTotal, orderTotal } from "./format";
+
+export const getProducts = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await supabaseAdmin.from("products").select("*").eq("active", true).order("sort");
+  if (error) throw new Error("Falha ao carregar produtos");
+  return data;
+});
+
+export const getProduct = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ slug: z.string().max(200) }).parse(d))
+  .handler(async ({ data }) => {
+    const { data: p } = await supabaseAdmin.from("products").select("*").eq("slug", data.slug).eq("active", true).maybeSingle();
+    return p;
+  });
+
+export const getSettings = createServerFn({ method: "GET" }).handler(async () => {
+  const { data } = await supabaseAdmin.from("settings").select("store_name,whatsapp,announcement,meta_pixel_id,google_tag_id,tiktok_pixel_id").eq("id", 1).single();
+  return data;
+});
+
+const itemsSchema = z.array(z.object({ productId: z.string().uuid(), size: z.string().max(10), qty: z.number().int().min(1).max(20) })).max(50);
+
+export const syncCart = createServerFn({ method: "POST" })
+  .inputValidator((d) =>
+    z.object({
+      sessionId: z.string().min(10).max(64),
+      items: itemsSchema,
+      customer_name: z.string().max(120).optional(),
+      email: z.string().max(200).optional(),
+      phone: z.string().max(40).optional(),
+    }).parse(d),
+  )
+  .handler(async ({ data }) => {
+    const items = await priceItems(data.items);
+    const row: Record<string, unknown> = { session_id: data.sessionId, items, total_cents: cartTotal(items), updated_at: new Date().toISOString() };
+    if (data.customer_name) row["customer_name"] = data.customer_name;
+    if (data.email) row["email"] = data.email;
+    if (data.phone) row["phone"] = data.phone;
+    const { data: existing } = await supabaseAdmin.from("carts").select("status").eq("session_id", data.sessionId).maybeSingle();
+    if (existing?.status === "converted") return { ok: true };
+    await supabaseAdmin.from("carts").upsert(row as never, { onConflict: "session_id" });
+    return { ok: true };
+  });
+
+export const placeOrder = createServerFn({ method: "POST" })
+  .inputValidator((d) =>
+    z.object({
+      sessionId: z.string().min(10).max(64),
+      items: itemsSchema.min(1),
+      customer_name: z.string().trim().min(2).max(120),
+      email: z.string().trim().email().max(200),
+      phone: z.string().trim().min(8).max(40),
+      cep: z.string().trim().min(8).max(10),
+      address: z.string().trim().min(5).max(300),
+      city: z.string().trim().min(2).max(100),
+      state: z.string().trim().min(2).max(2),
+      payment_method: z.enum(["pix", "cartao", "boleto"]),
+    }).parse(d),
+  )
+  .handler(async ({ data }) => {
+    const items = await priceItems(data.items);
+    if (!items.length) throw new Error("Carrinho vazio");
+    const { sessionId, items: _i, ...customer } = data;
+    const { data: order, error } = await supabaseAdmin
+      .from("orders")
+      .insert({ ...customer, session_id: sessionId, items, total_cents: orderTotal(cartTotal(items), data.payment_method) })
+      .select("id,number,total_cents")
+      .single();
+    if (error) throw new Error("Não foi possível criar o pedido");
+    await supabaseAdmin.from("carts").update({ status: "converted", updated_at: new Date().toISOString() }).eq("session_id", sessionId);
+    return order;
+  });
