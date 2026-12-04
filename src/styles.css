@@ -51,6 +51,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -90,6 +92,8 @@
   --muted-foreground: oklch(0.7 0 0);
   --accent: oklch(0.86 0.17 92);
   --accent-foreground: oklch(0.13 0 0);
+  --whatsapp: oklch(0.77 0.19 155);
+  --whatsapp-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.62 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.28 0 0);

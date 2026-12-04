@@ -7,5 +7,7 @@
 - [x] Logo oficial aplicada no site, painel e favicon
 - [x] Botão flutuante de WhatsApp com (62) 98172-8550 e segundo atendimento (62) 98223-5537
 - [x] Navegação, filtros, painel e WhatsApp verificados no computador e celular
+- [x] Cabeçalho em uma linha com categorias roláveis e busca
+- [x] Botão de WhatsApp redondo e verde conforme a referência
 - [ ] Fotos dos produtos: o dono adiciona pelo painel
 - [ ] Pagamento online: aguardando escolha do dono
