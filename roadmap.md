@@ -13,3 +13,6 @@
 - [x] Checkout profissional (CEP automático, validação, resumo editável, WhatsApp pós-pedido)
 - [ ] Fotos dos produtos: o dono adiciona pelo painel
 - [ ] Pagamento online via AppMax: aguardando criação da conta e credenciais do lojista
+- [ ] Remover boleto do checkout e impedir novos pedidos nessa modalidade
+- [ ] Integrar cotação e seleção de frete SuperFrete, com validação do valor no pedido
+- [ ] Conectar SuperFrete e configurar CEP de origem e medidas reais (aguardando lojista)
