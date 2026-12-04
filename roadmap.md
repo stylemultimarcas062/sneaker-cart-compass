@@ -1,11 +1,11 @@
 # Roadmap
 - [x] Loja Style Multimarcas (produtos, carrinho, checkout)
 - [x] Painel admin (pedidos, carrinhos, produtos, configurações, pixels)
-- [ ] Menu completo e subcategorias da loja de referência
-- [ ] Páginas de categorias e classificação editável dos produtos
-- [ ] Home ampliada com atalhos, vitrines, benefícios e newsletter
-- [ ] Aplicar a logo oficial no site e no favicon
-- [ ] Botão flutuante de WhatsApp com (62) 98172-8550 e (62) 98223-5537
-- [ ] Verificar navegação, filtros e WhatsApp no computador e celular
+- [x] Menu completo e subcategorias da loja de referência
+- [x] Páginas de categorias e classificação editável dos produtos
+- [x] Home ampliada com atalhos, vitrines, benefícios e newsletter
+- [x] Logo oficial aplicada no site, painel e favicon
+- [x] Botão flutuante de WhatsApp com (62) 98172-8550 e segundo atendimento (62) 98223-5537
+- [x] Navegação, filtros, painel e WhatsApp verificados no computador e celular
 - [ ] Fotos dos produtos: o dono adiciona pelo painel
 - [ ] Pagamento online: aguardando escolha do dono
