@@ -11,4 +11,4 @@
 - [x] Botão de WhatsApp redondo e verde conforme a referência
 - [x] Restringir configurações públicas ao registro principal da loja
 - [ ] Fotos dos produtos: o dono adiciona pelo painel
-- [ ] Pagamento online: aguardando escolha do dono
+- [ ] Pagamento online via AppMax: aguardando criação da conta e credenciais do lojista
