@@ -16,3 +16,5 @@
 - [ ] Remover boleto do checkout e impedir novos pedidos nessa modalidade
 - [ ] Integrar cotação e seleção de frete SuperFrete, com validação do valor no pedido
 - [ ] Conectar SuperFrete e configurar CEP de origem e medidas reais (aguardando lojista)
+
+- [ ] Informar o endereço atual da loja
