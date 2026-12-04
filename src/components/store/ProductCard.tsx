@@ -11,10 +11,10 @@ export function ProductCard({ p, eager }: { p: P; eager?: boolean }) {
         <ProductImage src={p.image_url} alt={p.name} {...(eager ? { eager } : {})} />
         {off > 0 && <span className="absolute left-2 top-2 rounded bg-primary px-2 py-1 text-xs font-bold text-primary-foreground">-{off}%</span>}
       </div>
-      <h3 className="mt-3 text-sm font-medium uppercase opacity-90">{p.name}</h3>
+      <h3 className="mt-3 line-clamp-2 text-xs font-medium uppercase opacity-90 sm:text-sm">{p.name}</h3>
       <div className="mt-1 flex items-baseline gap-2">
-        <span className="text-lg font-bold">{brl(p.price_cents)}</span>
-        {p.compare_cents && <span className="text-sm text-muted-foreground line-through">{brl(p.compare_cents)}</span>}
+        <span className="text-base font-bold sm:text-lg">{brl(p.price_cents)}</span>
+        {p.compare_cents && <span className="text-xs text-muted-foreground line-through sm:text-sm">{brl(p.compare_cents)}</span>}
       </div>
       <p className="text-xs text-muted-foreground">6x de {brl(Math.round(p.price_cents / 6))} sem juros</p>
       <p className="text-xs text-accent">{brl(Math.round(p.price_cents * 0.95))} no Pix</p>
