@@ -18,6 +18,7 @@
 - [x] Integrar cotação e seleção de frete SuperFrete, com validação do valor no pedido
 - [x] Conectar SuperFrete e configurar CEP de origem e medidas reais
 - [x] Verificar cotação real, mudança de CEP/quantidade, frete grátis e pedido no painel com conta temporária; remover dados de teste
+- [x] Banner 1 "Confira agora" leva a Promoções; banner 2 leva a Todos os produtos
 - [ ] Publicar alterações de SuperFrete — aguardando nova solicitação de publicação
 
 - [x] Informar o endereço atual da loja

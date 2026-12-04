@@ -6,9 +6,9 @@ import estiloMob from "@/assets/capa-estilo-mobile.jpg.asset.json";
 import entrega from "@/assets/capa-entrega.jpg.asset.json";
 import entregaMob from "@/assets/capa-entrega-mobile.jpg.asset.json";
 
-const slides = [
-  { desk: estilo.url, mob: estiloMob.url, alt: "Estilo que te destaca — novas peças: calçados, camisetas, acessórios" },
-  { desk: entrega.url, mob: entregaMob.url, alt: "Onde estiver, levamos até você — entrega para todo o Brasil" },
+const slides: { desk: string; mob: string; alt: string; to: "/promocoes" | "/produtos" }[] = [
+  { desk: estilo.url, mob: estiloMob.url, alt: "Estilo que te destaca — novas peças: calçados, camisetas, acessórios", to: "/promocoes" },
+  { desk: entrega.url, mob: entregaMob.url, alt: "Onde estiver, levamos até você — entrega para todo o Brasil", to: "/produtos" },
 ];
 
 export function HeroBanners() {
@@ -26,7 +26,7 @@ export function HeroBanners() {
     <section aria-label="Destaques" className="relative overflow-hidden bg-card">
       <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${index * 100}%)` }}>
         {slides.map((s, i) => (
-          <Link key={s.desk} to="/tenis" className="block w-full shrink-0" aria-hidden={i !== index} tabIndex={i === index ? 0 : -1}>
+          <Link key={s.desk} to={s.to} className="block w-full shrink-0" aria-hidden={i !== index} tabIndex={i === index ? 0 : -1}>
             <picture>
               <source media="(min-width: 768px)" srcSet={s.desk} />
               <img src={s.mob} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} {...(i === 0 ? { fetchPriority: "high" as const } : {})} className="block aspect-[830/640] w-full object-cover md:aspect-[1680/640]" />
