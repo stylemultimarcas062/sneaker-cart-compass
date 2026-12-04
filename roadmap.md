@@ -10,5 +10,6 @@
 - [x] Cabeçalho em uma linha com categorias roláveis e busca
 - [x] Botão de WhatsApp redondo e verde conforme a referência
 - [x] Restringir configurações públicas ao registro principal da loja
+- [x] Checkout profissional (CEP automático, validação, resumo editável, WhatsApp pós-pedido)
 - [ ] Fotos dos produtos: o dono adiciona pelo painel
 - [ ] Pagamento online via AppMax: aguardando criação da conta e credenciais do lojista
