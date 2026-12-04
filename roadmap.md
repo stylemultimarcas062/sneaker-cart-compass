@@ -19,4 +19,5 @@
 
 - [x] Informar o endereço atual da loja
 
-- [ ] Publicar loja e conectar stylemultimarcas062.com comprado na GoDaddy
+- [x] Solicitar publicação da loja
+- [ ] Concluir conexão de stylemultimarcas062.com (GoDaddy) — aguardando propagação dos registros adicionados
