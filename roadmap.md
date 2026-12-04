@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Prazo solicitado de entrega de 1 a 3 dias em todo o Brasil — depende de confirmar um serviço que cumpra esse prazo; preservar estimativas reais da SuperFrete
 - [x] Loja Style Multimarcas (produtos, carrinho, checkout)
 - [x] Painel admin (pedidos, carrinhos, produtos, configurações, pixels)
 - [x] Menu completo e subcategorias da loja de referência
