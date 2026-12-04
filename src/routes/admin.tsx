@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { LayoutDashboard, ShoppingCart, Package, Settings, Receipt, LogOut, ExternalLink } from "lucide-react";
-import logo from "@/assets/style-multimarcas-logo.jpg.asset.json";
+import logo from "@/assets/style-multimarcas-logo.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/lib/use-admin";
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ShoppingBag, Minus, Plus, Trash2, Instagram, MessageCircle } from "lucide-react";
-import logo from "@/assets/style-multimarcas-logo.jpg.asset.json";
+import logo from "@/assets/style-multimarcas-logo.png.asset.json";
 import { useCart } from "@/lib/cart";
 import { brl, cartTotal } from "@/lib/format";
 import { settingsQuery } from "@/lib/queries";
