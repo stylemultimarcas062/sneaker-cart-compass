@@ -47,7 +47,7 @@ export function StoreLayout({ children }: { children: ReactNode }) {
           <div className="text-sm">
             <h3 className="mb-3 font-display text-xl text-primary">Atendimento</h3>
             {wa ? <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary"><MessageCircle className="h-4 w-4" /> (62) 98172-8550</a> : <p className="text-muted-foreground">Seg a sáb, 9h às 18h</p>}
-            <a href="https://instagram.com/style_multimarcas062" target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 text-muted-foreground hover:text-primary"><Instagram className="h-4 w-4" /> @style_multimarcas062</a>
+            <a href="https://instagram.com/style_multimarcas062" target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 text-muted-foreground hover:text-primary"><Instagram className="h-4 w-4" /> @style.multimarcas62</a>
           </div>
           <div className="text-sm text-muted-foreground">
             <h3 className="mb-3 font-display text-xl text-primary">Pagamento</h3>
