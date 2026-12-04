@@ -5,7 +5,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { brl } from "@/lib/format";
 import { fmtDate, ItemsList, waLink } from "@/components/store/admin-shared";
 
-export const Route = createFileRoute("/admin/pedidos")({ component: Orders });
+export const Route = createFileRoute("/admin/pedidos")({
+  head: () => ({ meta: [{ title: "Gerenciar pedidos — Style Multimarcas" }, { name: "description", content: "Acompanhe pedidos e envios da Style Multimarcas." }, { property: "og:title", content: "Gerenciar pedidos — Style Multimarcas" }, { property: "og:description", content: "Pedidos e envios da loja." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: Orders,
+});
 const STATUSES = ["pendente", "pago", "enviado", "entregue", "cancelado"];
 const PAY: Record<string, string> = { pix: "Pix", cartao: "Cartão", boleto: "Boleto" };
 
@@ -44,6 +47,8 @@ function Orders() {
               <div className="text-sm text-muted-foreground">
                 <p>{o.email} • {o.phone}</p>
                 <p>{o.address} — {o.city}/{o.state} — CEP {o.cep}</p>
+                {o.shipping_service_name && <p className="mt-2 text-foreground">{o.shipping_service_name} • {o.shipping_cents === 0 ? "Frete grátis" : brl(o.shipping_cents)}{o.shipping_delivery_days !== null ? ` • ${o.shipping_delivery_days} dias úteis após postagem` : ""}</p>}
+                {o.shipping_service_name && <p className="text-xs">Custo cotado: {brl(o.shipping_cost_cents)}</p>}
                 {wa && <a href={wa} target="_blank" rel="noreferrer" className="text-primary underline">Chamar no WhatsApp</a>}
               </div>
             </div>

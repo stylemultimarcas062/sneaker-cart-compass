@@ -14,13 +14,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ProductImage } from "@/components/store/ProductImage";
+import { shippingFields, shippingFormValues, shippingRowValues, type ShippingField } from "@/lib/shipping";
 
-export const Route = createFileRoute("/admin/produtos")({ component: Products });
+export const Route = createFileRoute("/admin/produtos")({
+  head: () => ({ meta: [{ title: "Gerenciar produtos — Style Multimarcas" }, { name: "description", content: "Gerencie produtos, preços e embalagens da Style Multimarcas." }, { property: "og:title", content: "Gerenciar produtos — Style Multimarcas" }, { property: "og:description", content: "Catálogo e embalagens da loja." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: Products,
+});
 type P = Tables<"products">;
-type Form = { id?: string; name: string; description: string; price: string; compare: string; image_url: string; sizes: string; active: boolean; sort: string; category: string; category_group: string; model: string };
+type Form = Record<ShippingField, string> & { id?: string; name: string; description: string; price: string; compare: string; image_url: string; sizes: string; active: boolean; sort: string; category: string; category_group: string; model: string };
 const toForm = (p?: P): Form => p
-  ? { id: p.id, name: p.name, description: p.description, price: (p.price_cents / 100).toFixed(2).replace(".", ","), compare: p.compare_cents ? (p.compare_cents / 100).toFixed(2).replace(".", ",") : "", image_url: p.image_url, sizes: p.sizes.join(", "), active: p.active, sort: String(p.sort), category: p.category, category_group: p.category_group, model: p.model }
-  : { name: "", description: "", price: "", compare: "", image_url: "", sizes: "34, 35, 36, 37, 38, 39, 40, 41, 42, 43", active: true, sort: "0", category: "tenis", category_group: "casuais", model: "" };
+  ? { ...shippingFormValues(p), id: p.id, name: p.name, description: p.description, price: (p.price_cents / 100).toFixed(2).replace(".", ","), compare: p.compare_cents ? (p.compare_cents / 100).toFixed(2).replace(".", ",") : "", image_url: p.image_url, sizes: p.sizes.join(", "), active: p.active, sort: String(p.sort), category: p.category, category_group: p.category_group, model: p.model }
+  : { ...shippingFormValues(), name: "", description: "", price: "", compare: "", image_url: "", sizes: "34, 35, 36, 37, 38, 39, 40, 41, 42, 43", active: true, sort: "0", category: "tenis", category_group: "casuais", model: "" };
 const cents = (v: string) => Math.round(parseFloat(v.replace(/\./g, "").replace(",", ".")) * 100);
 const slugify = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const selectClass = "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm";
@@ -35,7 +39,7 @@ function Products() {
       const price = cents(f.price);
       if (!f.name.trim() || !Number.isFinite(price)) throw new Error("Preencha nome e preço");
       const compare = f.compare ? cents(f.compare) : null;
-      const row = { name: f.name.trim(), description: f.description, price_cents: price, compare_cents: compare && Number.isFinite(compare) ? compare : null, image_url: f.image_url.trim(), sizes: f.sizes.split(",").map((s) => s.trim()).filter(Boolean), active: f.active, sort: parseInt(f.sort) || 0, category: f.category, category_group: f.category_group, model: f.model };
+      const row = { ...shippingRowValues(f), name: f.name.trim(), description: f.description, price_cents: price, compare_cents: compare && Number.isFinite(compare) ? compare : null, image_url: f.image_url.trim(), sizes: f.sizes.split(",").map((s) => s.trim()).filter(Boolean), active: f.active, sort: parseInt(f.sort) || 0, category: f.category, category_group: f.category_group, model: f.model };
       const { error } = f.id ? await supabase.from("products").update(row).eq("id", f.id) : await supabase.from("products").insert({ ...row, slug: `${slugify(f.name)}-${Date.now().toString(36)}` });
       if (error) throw error;
     },
@@ -74,6 +78,7 @@ function Products() {
             <div><Label htmlFor="pi">Link da foto</Label><Input id="pi" value={form.image_url} onChange={(event) => setForm({ ...form, image_url: event.target.value })} placeholder="https://..." /></div>
             <div><Label htmlFor="ps">Tamanhos (separados por vírgula)</Label><Input id="ps" value={form.sizes} onChange={(event) => setForm({ ...form, sizes: event.target.value })} /></div>
             <div><Label htmlFor="pd">Descrição</Label><Textarea id="pd" rows={4} value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></div>
+            <fieldset className="space-y-3 border-t border-border pt-3"><legend className="text-sm font-medium">Embalagem para envio</legend><div className="grid grid-cols-2 gap-3">{shippingFields.map(([key, label]) => <div key={key}><Label htmlFor={`product-${key}`}>{label}</Label><Input id={`product-${key}`} type="number" min={key === "shipping_weight_kg" ? "0.001" : "1"} step="any" placeholder="Padrão da loja" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} /></div>)}</div></fieldset>
             <div className="grid grid-cols-2 items-end gap-3"><div><Label htmlFor="po">Ordem</Label><Input id="po" type="number" value={form.sort} onChange={(event) => setForm({ ...form, sort: event.target.value })} /></div><label className="flex items-center gap-2 pb-2 text-sm"><Switch checked={form.active} onCheckedChange={(value) => setForm({ ...form, active: value })} /> Visível na loja</label></div>
             <Button className="w-full" disabled={save.isPending}>Salvar</Button>
           </form>}

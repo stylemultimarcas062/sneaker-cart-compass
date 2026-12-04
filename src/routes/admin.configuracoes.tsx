@@ -6,8 +6,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ShippingSettings } from "@/components/store/ShippingSettings";
 
-export const Route = createFileRoute("/admin/configuracoes")({ component: SettingsPage });
+export const Route = createFileRoute("/admin/configuracoes")({
+  head: () => ({ meta: [{ title: "Configurações da loja — Style Multimarcas" }, { name: "description", content: "Gerencie contatos, pixels e envios da Style Multimarcas." }, { property: "og:title", content: "Configurações da loja — Style Multimarcas" }, { property: "og:description", content: "Configurações e envios da loja." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  component: SettingsPage,
+});
 const fields = [
   ["store_name", "Nome da loja", ""],
   ["announcement", "Faixa de aviso no topo", "Frete grátis acima de R$ 299"],
@@ -30,5 +34,5 @@ function SettingsPage() {
     onError: () => toast.error("Erro ao salvar"),
   });
   if (!f) return <p className="text-muted-foreground">Carregando...</p>;
-  return <div className="max-w-xl space-y-6"><h1 className="font-display text-4xl">Configurações</h1><form className="space-y-4 rounded-lg border border-border bg-card p-5" onSubmit={(event) => { event.preventDefault(); save.mutate(f); }}>{fields.map(([key, label, placeholder]) => <div key={key}><Label htmlFor={key}>{label}</Label><Input id={key} value={f[key]} placeholder={placeholder} onChange={(event) => setF({ ...f, [key]: event.target.value })} /></div>)}<p className="text-xs text-muted-foreground">O botão flutuante usa o WhatsApp principal. Os dois números aparecem no rodapé.</p><Button disabled={save.isPending}>Salvar</Button></form><div className="rounded-lg border border-border bg-card p-5 text-sm"><h2 className="mb-2 font-semibold">Domínio próprio</h2><p className="text-muted-foreground">Depois de publicar a loja, conecte ou compre um domínio (ex.: stylemultimarcas.com.br) em Configurações do projeto → Domínios, no editor do Lovable.</p></div></div>;
+  return <div className="max-w-xl space-y-6"><h1 className="font-display text-4xl">Configurações</h1><form className="space-y-4 rounded-lg border border-border bg-card p-5" onSubmit={(event) => { event.preventDefault(); save.mutate(f); }}>{fields.map(([key, label, placeholder]) => <div key={key}><Label htmlFor={key}>{label}</Label><Input id={key} value={f[key]} placeholder={placeholder} onChange={(event) => setF({ ...f, [key]: event.target.value })} /></div>)}<p className="text-xs text-muted-foreground">O botão flutuante usa o WhatsApp principal. Os dois números aparecem no rodapé.</p><Button disabled={save.isPending}>Salvar</Button></form><ShippingSettings /><div className="rounded-lg border border-border bg-card p-5 text-sm"><h2 className="mb-2 font-semibold">Domínio próprio</h2><p className="text-muted-foreground">Depois de publicar a loja, conecte ou compre um domínio (ex.: stylemultimarcas.com.br) em Configurações do projeto → Domínios, no editor do Lovable.</p></div></div>;
 }

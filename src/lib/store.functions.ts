@@ -2,8 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { priceItems } from "./store.server";
-import { cartTotal, orderTotal } from "./format";
+import { cartTotal } from "./format";
 import { paymentMethodSchema } from "./checkout";
+import { selectShipping, totalWithShipping } from "./shipping";
 
 export const getProducts = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await supabaseAdmin.from("products").select("*").eq("active", true).order("sort");
@@ -69,15 +70,24 @@ export const placeOrder = createServerFn({ method: "POST" })
       city: z.string().trim().min(2).max(100),
       state: z.string().trim().min(2).max(2),
       payment_method: paymentMethodSchema,
+      shipping_service_id: z.number().int().positive().optional(),
+      shipping_expected_cents: z.number().int().nonnegative().optional(),
     }).parse(d),
   )
   .handler(async ({ data }) => {
     const items = await priceItems(data.items);
-    if (!items.length) throw new Error("Carrinho vazio");
-    const { sessionId, items: _i, ...customer } = data;
+    if (!items.length || items.length !== data.items.length) throw new Error("Um produto não está mais disponível.");
+    const { quoteShipping } = await import("./shipping.server");
+    const shipping = selectShipping(await quoteShipping(data.cep.replace(/\D/g, ""), items), data.shipping_service_id, data.shipping_expected_cents);
+    const { sessionId, items: _i, shipping_service_id: _service, shipping_expected_cents: _expected, ...customer } = data;
     const { data: order, error } = await supabaseAdmin
       .from("orders")
-      .insert({ ...customer, session_id: sessionId, items, total_cents: orderTotal(cartTotal(items), data.payment_method) })
+      .insert({ ...customer, session_id: sessionId, items,
+        shipping_service_id: shipping?.id ?? null,
+        shipping_service_name: shipping ? `${shipping.company} • ${shipping.name}` : null,
+        shipping_delivery_days: shipping?.days_max ?? null,
+        shipping_cents: shipping?.price_cents ?? 0, shipping_cost_cents: shipping?.cost_cents ?? 0,
+        total_cents: totalWithShipping(cartTotal(items), data.payment_method, shipping?.price_cents ?? 0) })
       .select("id,number,total_cents")
       .single();
     if (error) throw new Error("Não foi possível criar o pedido");

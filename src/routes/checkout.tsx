@@ -6,12 +6,15 @@ import { toast } from "sonner";
 import { Check, CheckCircle2, CreditCard, Loader2, Lock, MessageCircle, Minus, Plus, QrCode, RefreshCw, ShieldCheck, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { StoreLayout } from "@/components/store/Layout";
 import { ProductImage } from "@/components/store/ProductImage";
+import { ShippingOptions } from "@/components/store/ShippingOptions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCart } from "@/lib/cart";
 import { brl, cartTotal, orderTotal } from "@/lib/format";
 import { placeOrder } from "@/lib/store.functions";
+import { getShippingQuotes } from "@/lib/shipping.functions";
+import { FREE_SHIPPING_CENTS, totalWithShipping } from "@/lib/shipping";
 import { track } from "@/lib/tracking";
 import { settingsQuery } from "@/lib/queries";
 import { MAX_INSTALLMENTS, installmentValue, isValidCep, isValidPhone, maskCep, maskPhone, onlyDigits, type PaymentMethod } from "@/lib/checkout";
@@ -33,7 +36,6 @@ export const Route = createFileRoute("/checkout")({
 
 const empty = { customer_name: "", email: "", phone: "", cep: "", street: "", number: "", complement: "", district: "", city: "", state: "" };
 type Field = keyof typeof empty;
-const FREE_SHIPPING_CENTS = 29900;
 
 function waLink(raw: string, text: string) {
   const d = onlyDigits(raw) || "62981728550";
@@ -60,8 +62,18 @@ function Checkout() {
   const [method, setMethod] = useState<PaymentMethod>("pix");
   const [done, setDone] = useState<{ number: number; total_cents: number; method: string } | null>(null);
   const place = useServerFn(placeOrder);
+  const getQuotes = useServerFn(getShippingQuotes);
+  const quoteItems = items.map(({ productId, size, qty }) => ({ productId, size, qty }));
+  const shippingKey = JSON.stringify([onlyDigits(f.cep), quoteItems]);
+  const [shippingChoice, setShippingChoice] = useState<{ key: string; id: number } | null>(null);
+  const shippingQuery = useQuery({ queryKey: ["shipping", shippingKey],
+    queryFn: () => getQuotes({ data: { cep: onlyDigits(f.cep), items: quoteItems } }),
+    enabled: isValidCep(f.cep) && items.length > 0, staleTime: 60000, retry: false, refetchOnWindowFocus: false });
+  const selectedShipping = shippingChoice?.key === shippingKey ? shippingQuery.data?.options.find((o) => o.id === shippingChoice.id) : undefined;
+  const shippingError = shippingQuery.data?.error ?? (shippingQuery.isError ? "Não foi possível calcular o frete. Tente novamente." : null);
+  const shippingBlocked = isValidCep(f.cep) && (shippingQuery.isFetching || shippingQuery.isError || !shippingQuery.data || (shippingQuery.data.enabled && !selectedShipping));
   const subtotal = cartTotal(items);
-  const total = orderTotal(subtotal, method);
+  const total = totalWithShipping(subtotal, method, selectedShipping?.price_cents ?? 0);
   const count = items.reduce((s, i) => s + i.qty, 0);
   const freeShipping = subtotal >= FREE_SHIPPING_CENTS;
   useEffect(() => { if (items.length) track("InitiateCheckout", subtotal); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -97,10 +109,11 @@ function Checkout() {
   const m = useMutation({
     mutationFn: () => {
       const address = [`${f.street.trim()}, ${f.number.trim()}`, f.complement.trim(), f.district.trim()].filter(Boolean).join(" - ");
-      return place({ data: { customer_name: f.customer_name, email: f.email, phone: f.phone, cep: maskCep(f.cep), address, city: f.city, state: f.state.toUpperCase(), sessionId, payment_method: method, items: items.map((i) => ({ productId: i.productId, size: i.size, qty: i.qty })) } });
+      return place({ data: { customer_name: f.customer_name, email: f.email, phone: f.phone, cep: maskCep(f.cep), address, city: f.city, state: f.state.toUpperCase(), sessionId, payment_method: method, items: quoteItems,
+        ...(selectedShipping ? { shipping_service_id: selectedShipping.id, shipping_expected_cents: selectedShipping.price_cents } : {}) } });
     },
     onSuccess: (o) => { track("Purchase", o.total_cents); setDone({ ...o, method }); clear(); window.scrollTo({ top: 0 }); },
-    onError: () => toast.error("Não foi possível finalizar. Confira seus dados e tente novamente."),
+    onError: (error) => { toast.error(error instanceof Error ? error.message : "Não foi possível finalizar. Tente novamente."); void shippingQuery.refetch(); },
   });
 
   const set = (k: Field, mask?: (v: string) => string) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -119,6 +132,7 @@ function Checkout() {
       toast.error("Preencha os campos destacados.");
       return;
     }
+    if (shippingBlocked) { toast.error(shippingError ?? "Escolha uma opção de envio para continuar."); return; }
     m.mutate();
   };
 
@@ -149,8 +163,8 @@ function Checkout() {
   const cls = (k: Field) => (err(k) ? "border-destructive focus-visible:ring-destructive" : "");
 
   const payOptions = [
-    { v: "pix" as const, title: "Pix", desc: `${brl(orderTotal(subtotal, "pix"))} com 5% de desconto • aprovação imediata`, icon: QrCode, badge: "-5%" },
-    { v: "cartao" as const, title: "Cartão de crédito", desc: `Até ${MAX_INSTALLMENTS}x de ${brl(installmentValue(subtotal))} sem juros`, icon: CreditCard },
+    { v: "pix" as const, title: "Pix", desc: `${brl(totalWithShipping(subtotal, "pix", selectedShipping?.price_cents ?? 0))} • 5% de desconto nos produtos`, icon: QrCode, badge: "-5%" },
+    { v: "cartao" as const, title: "Cartão de crédito", desc: `Até ${MAX_INSTALLMENTS}x de ${brl(installmentValue(subtotal + (selectedShipping?.price_cents ?? 0)))} sem juros`, icon: CreditCard },
   ];
 
   return (
@@ -188,6 +202,7 @@ function Checkout() {
                 <FieldBox id="cidade" label="Cidade" error={err("city")}><Input id="cidade" autoComplete="address-level2" className={cls("city")} value={f.city} onChange={set("city")} onBlur={blur("city")} /></FieldBox>
                 <FieldBox id="uf" label="UF" error={err("state")}><Input id="uf" maxLength={2} autoComplete="address-level1" className={`uppercase ${cls("state")}`} value={f.state} onChange={set("state", (v) => v.replace(/[^a-zA-Z]/g, "").toUpperCase())} onBlur={blur("state")} /></FieldBox>
               </div>
+              <ShippingOptions result={shippingQuery.data} loading={shippingQuery.isFetching} error={shippingError} validCep={isValidCep(f.cep)} selected={selectedShipping?.id ?? null} onSelect={(id) => setShippingChoice({ key: shippingKey, id })} onRefresh={() => { setShippingChoice(null); void shippingQuery.refetch(); }} />
             </section>
 
             <section className="space-y-3 rounded-lg border border-border bg-card p-5">
@@ -228,8 +243,9 @@ function Checkout() {
             ))}
             <div className="space-y-1.5 border-t border-border pt-3 text-sm">
               <div className="flex justify-between"><span>Subtotal</span><span>{brl(subtotal)}</span></div>
-              <div className="flex justify-between"><span>Frete</span><span className={freeShipping ? "font-medium text-primary" : "text-muted-foreground"}>{freeShipping ? "Grátis" : "Combinado no WhatsApp"}</span></div>
-              {method === "pix" && <div className="flex justify-between text-accent"><span>Desconto Pix (5%)</span><span>-{brl(subtotal - total)}</span></div>}
+              <div className="flex justify-between gap-3"><span>Frete</span><span className={freeShipping ? "text-right font-medium text-primary" : "text-right text-muted-foreground"}>{selectedShipping ? selectedShipping.price_cents === 0 ? "Grátis" : brl(selectedShipping.price_cents) : shippingQuery.data?.enabled ? "Selecione o envio" : freeShipping ? "Grátis" : "Combinado no WhatsApp"}</span></div>
+              {selectedShipping && <p className="text-right text-xs text-muted-foreground">{selectedShipping.company} • {selectedShipping.name}</p>}
+              {method === "pix" && <div className="flex justify-between text-accent"><span>Desconto Pix (5%)</span><span>-{brl(subtotal - orderTotal(subtotal, "pix"))}</span></div>}
               <div className="flex justify-between pt-1 text-lg font-bold"><span>Total</span><span>{brl(total)}</span></div>
               {method === "cartao" && <p className="text-right text-xs text-muted-foreground">ou {MAX_INSTALLMENTS}x de {brl(installmentValue(total))} sem juros</p>}
             </div>

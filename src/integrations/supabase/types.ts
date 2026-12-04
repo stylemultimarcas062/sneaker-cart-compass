@@ -87,6 +87,11 @@ export type Database = {
           payment_method: string
           phone: string
           session_id: string | null
+          shipping_cents: number
+          shipping_cost_cents: number
+          shipping_delivery_days: number | null
+          shipping_service_id: number | null
+          shipping_service_name: string | null
           state: string
           status: string
           total_cents: number
@@ -105,6 +110,11 @@ export type Database = {
           payment_method?: string
           phone: string
           session_id?: string | null
+          shipping_cents?: number
+          shipping_cost_cents?: number
+          shipping_delivery_days?: number | null
+          shipping_service_id?: number | null
+          shipping_service_name?: string | null
           state?: string
           status?: string
           total_cents?: number
@@ -122,6 +132,11 @@ export type Database = {
           payment_method?: string
           phone?: string
           session_id?: string | null
+          shipping_cents?: number
+          shipping_cost_cents?: number
+          shipping_delivery_days?: number | null
+          shipping_service_id?: number | null
+          shipping_service_name?: string | null
           state?: string
           status?: string
           total_cents?: number
@@ -141,6 +156,10 @@ export type Database = {
           model: string
           name: string
           price_cents: number
+          shipping_height_cm: number | null
+          shipping_length_cm: number | null
+          shipping_weight_kg: number | null
+          shipping_width_cm: number | null
           sizes: string[]
           slug: string
           sort: number
@@ -158,6 +177,10 @@ export type Database = {
           model?: string
           name: string
           price_cents?: number
+          shipping_height_cm?: number | null
+          shipping_length_cm?: number | null
+          shipping_weight_kg?: number | null
+          shipping_width_cm?: number | null
           sizes?: string[]
           slug: string
           sort?: number
@@ -174,6 +197,10 @@ export type Database = {
           model?: string
           name?: string
           price_cents?: number
+          shipping_height_cm?: number | null
+          shipping_length_cm?: number | null
+          shipping_weight_kg?: number | null
+          shipping_width_cm?: number | null
           sizes?: string[]
           slug?: string
           sort?: number
@@ -186,6 +213,13 @@ export type Database = {
           google_tag_id: string
           id: number
           meta_pixel_id: string
+          shipping_contact_email: string | null
+          shipping_enabled: boolean
+          shipping_height_cm: number | null
+          shipping_length_cm: number | null
+          shipping_origin_cep: string | null
+          shipping_weight_kg: number | null
+          shipping_width_cm: number | null
           store_name: string
           tiktok_pixel_id: string
           updated_at: string
@@ -198,6 +232,13 @@ export type Database = {
           google_tag_id?: string
           id?: number
           meta_pixel_id?: string
+          shipping_contact_email?: string | null
+          shipping_enabled?: boolean
+          shipping_height_cm?: number | null
+          shipping_length_cm?: number | null
+          shipping_origin_cep?: string | null
+          shipping_weight_kg?: number | null
+          shipping_width_cm?: number | null
           store_name?: string
           tiktok_pixel_id?: string
           updated_at?: string
@@ -209,6 +250,13 @@ export type Database = {
           google_tag_id?: string
           id?: number
           meta_pixel_id?: string
+          shipping_contact_email?: string | null
+          shipping_enabled?: boolean
+          shipping_height_cm?: number | null
+          shipping_length_cm?: number | null
+          shipping_origin_cep?: string | null
+          shipping_weight_kg?: number | null
+          shipping_width_cm?: number | null
           store_name?: string
           tiktok_pixel_id?: string
           updated_at?: string

@@ -36,3 +36,5 @@ use the editor.
 - Pixels (Meta, Google, TikTok) IDs live in `settings` and are injected client-side by components/store/Pixels.tsx; events via lib/tracking.ts.
 - Product images are URLs (public storage buckets are blocked in this workspace).
 - Checkout and order validation share a payment-method schema to prevent unavailable methods from being submitted directly.
+- SuperFrete quotes run only server-side through the linked connector; checkout totals re-quote the chosen service before saving orders to reject manipulated or changed shipping charges.
+- Shipping uses product-specific package dimensions with an admin-configured per-unit fallback; leave shipping disabled until real origin, contact and package data are configured.
