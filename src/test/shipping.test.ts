@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeShippingQuotes, packageSchema, selectShipping, shippingRowValues, totalWithShipping } from "@/lib/shipping";
+import { isExpressShipping, prioritizeExpressShipping, normalizeShippingQuotes, packageSchema, selectShipping, shippingRowValues, totalWithShipping } from "@/lib/shipping";
 
 const quotes = [
   { id: 1, name: "PAC", company: { name: "Correios" }, price: 21.5, delivery_range: { min: 4, max: 6 } },
@@ -7,6 +7,24 @@ const quotes = [
   { id: 17, name: "Mini Envios", error: "Peso excedido" },
 ];
 describe("SuperFrete", () => {
+  it("classifica como expressa somente uma cotação entre 1 e 3 dias", () => {
+    const option = normalizeShippingQuotes(quotes, 19990)[0];
+    if (!option) throw new Error("Cotação de teste ausente");
+    expect(isExpressShipping({ ...option, days_min: 1, days_max: 3 })).toBe(true);
+    expect(isExpressShipping({ ...option, days_min: 3, days_max: 3 })).toBe(true);
+    expect(isExpressShipping({ ...option, days_min: 1, days_max: 4 })).toBe(false);
+    expect(isExpressShipping({ ...option, days_min: null, days_max: null })).toBe(false);
+    expect(isExpressShipping({ ...option, days_min: 0, days_max: 3 })).toBe(false);
+    expect(isExpressShipping({ ...option, days_min: 3, days_max: 1 })).toBe(false);
+  });
+  it("prioriza entrega expressa sem alterar preços ou excluir outras opções", () => {
+    const options = normalizeShippingQuotes(quotes, 19990);
+    const prioritized = prioritizeExpressShipping(options);
+    expect(prioritized.map((option) => option.id)).toEqual([2, 1]);
+    expect(options.map((option) => option.id)).toEqual([1, 2]);
+    expect(prioritized.find((option) => option.id === 2)?.price_cents).toBe(3000);
+    expect(prioritized.find((option) => option.id === 1)?.days_max).toBe(6);
+  });
   it("usa o padrão informado de 2 kg e 15 x 25 x 35 cm", () => {
     expect(shippingRowValues({ shipping_weight_kg: "2", shipping_height_cm: "15", shipping_width_cm: "25", shipping_length_cm: "35" })).toEqual({ shipping_weight_kg: 2, shipping_height_cm: 15, shipping_width_cm: 25, shipping_length_cm: 35 });
     expect(packageSchema.safeParse({ weight: 0, height: 15, width: 25, length: 35 }).success).toBe(false);

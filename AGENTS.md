@@ -38,3 +38,4 @@ use the editor.
 - Checkout and order validation share a payment-method schema to prevent unavailable methods from being submitted directly.
 - SuperFrete quotes run only server-side through the linked connector; checkout totals re-quote the chosen service before saving orders to reject manipulated or changed shipping charges.
 - Shipping uses product-specific package dimensions with an admin-configured per-unit fallback; leave shipping disabled until real origin, contact and package data are configured.
+- Express shipping is classified by the shared shipping helper from the carrier's full quoted range; prioritize it in checkout without changing quoted prices or deadlines so the label remains truthful for each destination.

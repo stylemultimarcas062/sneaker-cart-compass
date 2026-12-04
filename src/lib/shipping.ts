@@ -30,6 +30,17 @@ export const packageSchema = z.object({
 export type ShippingOption = { id: number; name: string; company: string; cost_cents: number; price_cents: number; days_min: number | null; days_max: number | null };
 export type ShippingResult = { enabled: boolean; options: ShippingOption[]; error: string | null };
 
+export function isExpressShipping(option: ShippingOption): boolean {
+  return option.days_min !== null && option.days_max !== null
+    && option.days_min >= 1 && option.days_min <= option.days_max && option.days_max <= 3;
+}
+
+export function prioritizeExpressShipping(options: ShippingOption[]): ShippingOption[] {
+  return [...options].sort((a, b) => Number(isExpressShipping(b)) - Number(isExpressShipping(a))
+    || (isExpressShipping(a) && isExpressShipping(b) ? (a.days_max ?? 3) - (b.days_max ?? 3) : 0)
+    || a.cost_cents - b.cost_cents);
+}
+
 const quoteSchema = z.object({
   id: z.number().int().positive(), name: z.string(),
   company: z.object({ name: z.string() }),
