@@ -3,6 +3,7 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { priceItems } from "./store.server";
 import { cartTotal, orderTotal } from "./format";
+import { paymentMethodSchema } from "./checkout";
 
 export const getProducts = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await supabaseAdmin.from("products").select("*").eq("active", true).order("sort");
@@ -67,7 +68,7 @@ export const placeOrder = createServerFn({ method: "POST" })
       address: z.string().trim().min(5).max(300),
       city: z.string().trim().min(2).max(100),
       state: z.string().trim().min(2).max(2),
-      payment_method: z.enum(["pix", "cartao", "boleto"]),
+      payment_method: paymentMethodSchema,
     }).parse(d),
   )
   .handler(async ({ data }) => {

@@ -1,3 +1,8 @@
+import { z } from "zod";
+
+export const paymentMethodSchema = z.enum(["pix", "cartao"]);
+export type PaymentMethod = z.infer<typeof paymentMethodSchema>;
+
 export const onlyDigits = (v: string) => v.replace(/\D/g, "");
 export const maskCep = (v: string) => { const d = onlyDigits(v).slice(0, 8); return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d; };
 export const maskPhone = (v: string) => {

@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Barcode, Check, CheckCircle2, CreditCard, Loader2, Lock, MessageCircle, Minus, Plus, QrCode, RefreshCw, ShieldCheck, ShoppingBag, Trash2, Truck } from "lucide-react";
+import { Check, CheckCircle2, CreditCard, Loader2, Lock, MessageCircle, Minus, Plus, QrCode, RefreshCw, ShieldCheck, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { StoreLayout } from "@/components/store/Layout";
 import { ProductImage } from "@/components/store/ProductImage";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import { brl, cartTotal, orderTotal } from "@/lib/format";
 import { placeOrder } from "@/lib/store.functions";
 import { track } from "@/lib/tracking";
 import { settingsQuery } from "@/lib/queries";
-import { MAX_INSTALLMENTS, installmentValue, isValidCep, isValidPhone, maskCep, maskPhone, onlyDigits } from "@/lib/checkout";
+import { MAX_INSTALLMENTS, installmentValue, isValidCep, isValidPhone, maskCep, maskPhone, onlyDigits, type PaymentMethod } from "@/lib/checkout";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -57,7 +57,7 @@ function Checkout() {
   const [f, setF] = useState(empty);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [cepState, setCepState] = useState<"idle" | "loading" | "ok" | "error">("idle");
-  const [method, setMethod] = useState<"pix" | "cartao" | "boleto">("pix");
+  const [method, setMethod] = useState<PaymentMethod>("pix");
   const [done, setDone] = useState<{ number: number; total_cents: number; method: string } | null>(null);
   const place = useServerFn(placeOrder);
   const subtotal = cartTotal(items);
@@ -125,7 +125,7 @@ function Checkout() {
   const primary = settings?.whatsapp || "62981728550";
 
   if (done) {
-    const label = done.method === "pix" ? "Pix" : done.method === "cartao" ? "cartão de crédito" : "boleto";
+    const label = done.method === "pix" ? "Pix" : "cartão de crédito";
     return (
       <StoreLayout>
         <div className="mx-auto max-w-lg px-4 py-16 text-center">
@@ -151,7 +151,6 @@ function Checkout() {
   const payOptions = [
     { v: "pix" as const, title: "Pix", desc: `${brl(orderTotal(subtotal, "pix"))} com 5% de desconto • aprovação imediata`, icon: QrCode, badge: "-5%" },
     { v: "cartao" as const, title: "Cartão de crédito", desc: `Até ${MAX_INSTALLMENTS}x de ${brl(installmentValue(subtotal))} sem juros`, icon: CreditCard },
-    { v: "boleto" as const, title: "Boleto bancário", desc: "Compensação em até 2 dias úteis", icon: Barcode },
   ];
 
   return (

@@ -35,3 +35,4 @@ use the editor.
 - Carts sync per browser session id to `carts`; "abandoned" = open, non-empty, untouched for 1h (computed at read time, no cron).
 - Pixels (Meta, Google, TikTok) IDs live in `settings` and are injected client-side by components/store/Pixels.tsx; events via lib/tracking.ts.
 - Product images are URLs (public storage buckets are blocked in this workspace).
+- Checkout and order validation share a payment-method schema to prevent unavailable methods from being submitted directly.
