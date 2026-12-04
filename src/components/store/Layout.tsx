@@ -167,7 +167,7 @@ export function StoreLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="text-sm text-muted-foreground">
             <h3 className="mb-3 font-display text-xl text-primary">Pagamento e entrega</h3>
-            <p>Pix com 5% de desconto, cartão de crédito em até 6x e boleto.</p>
+            <p>Pix com 5% de desconto, cartão de crédito em até 12x.</p>
             <p className="mt-2">Envios para todo o Brasil.</p>
             <p className="mt-2">Troca grátis em até 7 dias.</p>
           </div>
