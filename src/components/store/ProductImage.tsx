@@ -1,4 +1,4 @@
-import logo from "@/assets/style-multimarcas-logo.png.asset.json";
+import logo from "@/assets/style-multimarcas-logo-oficial.jpg.asset.json";
 export function ProductImage({ src, alt, eager }: { src: string; alt: string; eager?: boolean }) {
   if (src) return <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} className="h-full w-full object-cover" />;
   return (

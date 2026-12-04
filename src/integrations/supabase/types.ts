@@ -54,6 +54,25 @@ export type Database = {
         }
         Relationships: []
       }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           address: string
@@ -112,11 +131,14 @@ export type Database = {
       products: {
         Row: {
           active: boolean
+          category: string
+          category_group: string
           compare_cents: number | null
           created_at: string
           description: string
           id: string
           image_url: string
+          model: string
           name: string
           price_cents: number
           sizes: string[]
@@ -126,11 +148,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          category?: string
+          category_group?: string
           compare_cents?: number | null
           created_at?: string
           description?: string
           id?: string
           image_url?: string
+          model?: string
           name: string
           price_cents?: number
           sizes?: string[]
@@ -139,11 +164,14 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          category?: string
+          category_group?: string
           compare_cents?: number | null
           created_at?: string
           description?: string
           id?: string
           image_url?: string
+          model?: string
           name?: string
           price_cents?: number
           sizes?: string[]
@@ -162,6 +190,7 @@ export type Database = {
           tiktok_pixel_id: string
           updated_at: string
           whatsapp: string
+          whatsapp_secondary: string
         }
         ComputedFields: never
         Insert: {
@@ -173,6 +202,7 @@ export type Database = {
           tiktok_pixel_id?: string
           updated_at?: string
           whatsapp?: string
+          whatsapp_secondary?: string
         }
         Update: {
           announcement?: string
@@ -183,6 +213,7 @@ export type Database = {
           tiktok_pixel_id?: string
           updated_at?: string
           whatsapp?: string
+          whatsapp_secondary?: string
         }
         Relationships: []
       }

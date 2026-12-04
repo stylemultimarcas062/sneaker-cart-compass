@@ -11,15 +11,22 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as CarrinhoRouteImport } from './routes/carrinho'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as GuiaDeMedidasRouteImport } from './routes/guia-de-medidas'
+import { Route as ProdutosRouteImport } from './routes/produtos'
+import { Route as PromocoesRouteImport } from './routes/promocoes'
 import { Route as TenisRouteImport } from './routes/tenis'
+import { Route as TrocasEDevolucoesRouteImport } from './routes/trocas-e-devolucoes'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCarrinhosRouteImport } from './routes/admin.carrinhos'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminPedidosRouteImport } from './routes/admin.pedidos'
 import { Route as AdminProdutosRouteImport } from './routes/admin.produtos'
+import { Route as CategoriaCategoryRouteImport } from './routes/categoria.$category'
 import { Route as ProdutoSlugRouteImport } from './routes/produto.$slug'
+import { Route as CategoriaCategorySubcategoryRouteImport } from './routes/categoria.$category_.$subcategory'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuscaRoute = BuscaRouteImport.update({
+  id: '/busca',
+  path: '/busca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CarrinhoRoute = CarrinhoRouteImport.update({
@@ -41,9 +53,29 @@ const CheckoutRoute = CheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuiaDeMedidasRoute = GuiaDeMedidasRouteImport.update({
+  id: '/guia-de-medidas',
+  path: '/guia-de-medidas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutosRoute = ProdutosRouteImport.update({
+  id: '/produtos',
+  path: '/produtos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromocoesRoute = PromocoesRouteImport.update({
+  id: '/promocoes',
+  path: '/promocoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TenisRoute = TenisRouteImport.update({
   id: '/tenis',
   path: '/tenis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrocasEDevolucoesRoute = TrocasEDevolucoesRouteImport.update({
+  id: '/trocas-e-devolucoes',
+  path: '/trocas-e-devolucoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -71,99 +103,159 @@ const AdminProdutosRoute = AdminProdutosRouteImport.update({
   path: '/produtos',
   getParentRoute: () => AdminRoute,
 } as any)
+const CategoriaCategoryRoute = CategoriaCategoryRouteImport.update({
+  id: '/categoria/$category',
+  path: '/categoria/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   id: '/produto/$slug',
   path: '/produto/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoriaCategorySubcategoryRoute =
+  CategoriaCategorySubcategoryRouteImport.update({
+    id: '/categoria/$category_/$subcategory',
+    path: '/categoria/$category/$subcategory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/busca': typeof BuscaRoute
   '/carrinho': typeof CarrinhoRoute
   '/checkout': typeof CheckoutRoute
+  '/guia-de-medidas': typeof GuiaDeMedidasRoute
+  '/produtos': typeof ProdutosRoute
+  '/promocoes': typeof PromocoesRoute
   '/tenis': typeof TenisRoute
+  '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
   '/admin/carrinhos': typeof AdminCarrinhosRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/produtos': typeof AdminProdutosRoute
+  '/categoria/$category': typeof CategoriaCategoryRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/categoria/$category/$subcategory': typeof CategoriaCategorySubcategoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/busca': typeof BuscaRoute
   '/carrinho': typeof CarrinhoRoute
   '/checkout': typeof CheckoutRoute
+  '/guia-de-medidas': typeof GuiaDeMedidasRoute
+  '/produtos': typeof ProdutosRoute
+  '/promocoes': typeof PromocoesRoute
   '/tenis': typeof TenisRoute
+  '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
   '/admin/carrinhos': typeof AdminCarrinhosRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/produtos': typeof AdminProdutosRoute
+  '/categoria/$category': typeof CategoriaCategoryRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/categoria/$category/$subcategory': typeof CategoriaCategorySubcategoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/busca': typeof BuscaRoute
   '/carrinho': typeof CarrinhoRoute
   '/checkout': typeof CheckoutRoute
+  '/guia-de-medidas': typeof GuiaDeMedidasRoute
+  '/produtos': typeof ProdutosRoute
+  '/promocoes': typeof PromocoesRoute
   '/tenis': typeof TenisRoute
+  '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
   '/admin/carrinhos': typeof AdminCarrinhosRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/pedidos': typeof AdminPedidosRoute
   '/admin/produtos': typeof AdminProdutosRoute
+  '/categoria/$category': typeof CategoriaCategoryRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/categoria/$category_/$subcategory': typeof CategoriaCategorySubcategoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
+    | '/busca'
     | '/carrinho'
     | '/checkout'
+    | '/guia-de-medidas'
+    | '/produtos'
+    | '/promocoes'
     | '/tenis'
+    | '/trocas-e-devolucoes'
     | '/admin/carrinhos'
     | '/admin/configuracoes'
     | '/admin/pedidos'
     | '/admin/produtos'
+    | '/categoria/$category'
     | '/produto/$slug'
     | '/admin/'
+    | '/categoria/$category/$subcategory'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/busca'
     | '/carrinho'
     | '/checkout'
+    | '/guia-de-medidas'
+    | '/produtos'
+    | '/promocoes'
     | '/tenis'
+    | '/trocas-e-devolucoes'
     | '/admin/carrinhos'
     | '/admin/configuracoes'
     | '/admin/pedidos'
     | '/admin/produtos'
+    | '/categoria/$category'
     | '/produto/$slug'
     | '/admin'
+    | '/categoria/$category/$subcategory'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/busca'
     | '/carrinho'
     | '/checkout'
+    | '/guia-de-medidas'
+    | '/produtos'
+    | '/promocoes'
     | '/tenis'
+    | '/trocas-e-devolucoes'
     | '/admin/carrinhos'
     | '/admin/configuracoes'
     | '/admin/pedidos'
     | '/admin/produtos'
+    | '/categoria/$category'
     | '/produto/$slug'
     | '/admin/'
+    | '/categoria/$category_/$subcategory'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  BuscaRoute: typeof BuscaRoute
   CarrinhoRoute: typeof CarrinhoRoute
   CheckoutRoute: typeof CheckoutRoute
+  GuiaDeMedidasRoute: typeof GuiaDeMedidasRoute
+  ProdutosRoute: typeof ProdutosRoute
+  PromocoesRoute: typeof PromocoesRoute
   TenisRoute: typeof TenisRoute
+  TrocasEDevolucoesRoute: typeof TrocasEDevolucoesRoute
+  CategoriaCategoryRoute: typeof CategoriaCategoryRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
+  CategoriaCategorySubcategoryRoute: typeof CategoriaCategorySubcategoryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -182,6 +274,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/busca': {
+      id: '/busca'
+      path: '/busca'
+      fullPath: '/busca'
+      preLoaderRoute: typeof BuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/carrinho': {
       id: '/carrinho'
       path: '/carrinho'
@@ -196,11 +295,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guia-de-medidas': {
+      id: '/guia-de-medidas'
+      path: '/guia-de-medidas'
+      fullPath: '/guia-de-medidas'
+      preLoaderRoute: typeof GuiaDeMedidasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produtos': {
+      id: '/produtos'
+      path: '/produtos'
+      fullPath: '/produtos'
+      preLoaderRoute: typeof ProdutosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promocoes': {
+      id: '/promocoes'
+      path: '/promocoes'
+      fullPath: '/promocoes'
+      preLoaderRoute: typeof PromocoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tenis': {
       id: '/tenis'
       path: '/tenis'
       fullPath: '/tenis'
       preLoaderRoute: typeof TenisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trocas-e-devolucoes': {
+      id: '/trocas-e-devolucoes'
+      path: '/trocas-e-devolucoes'
+      fullPath: '/trocas-e-devolucoes'
+      preLoaderRoute: typeof TrocasEDevolucoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -238,11 +365,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProdutosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/categoria/$category': {
+      id: '/categoria/$category'
+      path: '/categoria/$category'
+      fullPath: '/categoria/$category'
+      preLoaderRoute: typeof CategoriaCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produto/$slug': {
       id: '/produto/$slug'
       path: '/produto/$slug'
       fullPath: '/produto/$slug'
       preLoaderRoute: typeof ProdutoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categoria/$category_/$subcategory': {
+      id: '/categoria/$category_/$subcategory'
+      path: '/categoria/$category/$subcategory'
+      fullPath: '/categoria/$category/$subcategory'
+      preLoaderRoute: typeof CategoriaCategorySubcategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -269,10 +410,17 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  BuscaRoute: BuscaRoute,
   CarrinhoRoute: CarrinhoRoute,
   CheckoutRoute: CheckoutRoute,
+  GuiaDeMedidasRoute: GuiaDeMedidasRoute,
+  ProdutosRoute: ProdutosRoute,
+  PromocoesRoute: PromocoesRoute,
   TenisRoute: TenisRoute,
+  TrocasEDevolucoesRoute: TrocasEDevolucoesRoute,
+  CategoriaCategoryRoute: CategoriaCategoryRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
+  CategoriaCategorySubcategoryRoute: CategoriaCategorySubcategoryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

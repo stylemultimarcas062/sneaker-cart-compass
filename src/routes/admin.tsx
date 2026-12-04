@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { LayoutDashboard, ShoppingCart, Package, Settings, Receipt, LogOut, ExternalLink } from "lucide-react";
-import logo from "@/assets/style-multimarcas-logo.png.asset.json";
+import logo from "@/assets/style-multimarcas-logo-oficial.jpg.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/lib/use-admin";
 import { Button } from "@/components/ui/button";
@@ -33,7 +33,7 @@ function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-card p-6">
-        <img src={logo.url} alt="Style Multimarcas" className="mx-auto h-24 w-24 rounded object-cover object-top" />
+        <img src={logo.url} alt="Style Multimarcas" className="mx-auto h-auto w-64 max-w-full rounded object-contain" />
         <h1 className="text-center font-display text-3xl">Painel administrativo</h1>
         <div><Label htmlFor="ae">E-mail</Label><Input id="ae" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div><Label htmlFor="ap">Senha</Label><Input id="ap" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
@@ -68,7 +68,7 @@ function AdminLayout() {
     <div className="min-h-screen md:grid md:grid-cols-[220px_minmax(0,1fr)]">
       <aside className="border-b border-border bg-sidebar p-4 md:min-h-screen md:border-b-0 md:border-r">
         <div className="mb-6 flex items-center gap-2">
-          <img src={logo.url} alt="" className="h-10 w-10 rounded object-cover object-top" />
+          <img src={logo.url} alt="" className="h-10 w-28 rounded object-contain" />
           <span className="font-display text-xl">PAINEL</span>
         </div>
         <nav className="flex gap-1 overflow-x-auto md:flex-col">

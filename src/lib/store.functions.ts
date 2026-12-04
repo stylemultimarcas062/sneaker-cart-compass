@@ -18,9 +18,18 @@ export const getProduct = createServerFn({ method: "GET" })
   });
 
 export const getSettings = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await supabaseAdmin.from("settings").select("store_name,whatsapp,announcement,meta_pixel_id,google_tag_id,tiktok_pixel_id").eq("id", 1).single();
+  const { data } = await supabaseAdmin.from("settings").select("store_name,whatsapp,whatsapp_secondary,announcement,meta_pixel_id,google_tag_id,tiktok_pixel_id").eq("id", 1).single();
   return data;
 });
+
+export const subscribeNewsletter = createServerFn({ method: "POST" })
+  .inputValidator((input) => z.object({ email: z.string().trim().email().max(254) }).parse(input))
+  .handler(async ({ data }) => {
+    const email = data.email.toLowerCase();
+    const { error } = await supabaseAdmin.from("newsletter_subscribers").upsert({ email }, { onConflict: "email", ignoreDuplicates: true });
+    if (error) throw new Error("Não foi possível cadastrar o e-mail");
+    return { ok: true };
+  });
 
 const itemsSchema = z.array(z.object({ productId: z.string().uuid(), size: z.string().max(10), qty: z.number().int().min(1).max(20) })).max(50);
 

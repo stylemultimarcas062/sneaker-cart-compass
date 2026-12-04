@@ -4,6 +4,8 @@
 - [ ] Menu completo e subcategorias da loja de referência
 - [ ] Páginas de categorias e classificação editável dos produtos
 - [ ] Home ampliada com atalhos, vitrines, benefícios e newsletter
-- [ ] Verificar navegação e filtros no computador e celular
+- [ ] Aplicar a logo oficial no site e no favicon
+- [ ] Botão flutuante de WhatsApp com (62) 98172-8550 e (62) 98223-5537
+- [ ] Verificar navegação, filtros e WhatsApp no computador e celular
 - [ ] Fotos dos produtos: o dono adiciona pelo painel
 - [ ] Pagamento online: aguardando escolha do dono
