@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeShippingQuotes, packageSchema, selectShipping, totalWithShipping } from "@/lib/shipping";
+import { normalizeShippingQuotes, packageSchema, selectShipping, shippingRowValues, totalWithShipping } from "@/lib/shipping";
 
 const quotes = [
   { id: 1, name: "PAC", company: { name: "Correios" }, price: 21.5, delivery_range: { min: 4, max: 6 } },
@@ -8,7 +8,7 @@ const quotes = [
 ];
 describe("SuperFrete", () => {
   it("usa o padrão informado de 2 kg e 15 x 25 x 35 cm", () => {
-    expect(packageSchema.parse({ weight: 2, height: 15, width: 25, length: 35 })).toEqual({ weight: 2, height: 15, width: 25, length: 35 });
+    expect(shippingRowValues({ shipping_weight_kg: "2", shipping_height_cm: "15", shipping_width_cm: "25", shipping_length_cm: "35" })).toEqual({ shipping_weight_kg: 2, shipping_height_cm: 15, shipping_width_cm: 25, shipping_length_cm: 35 });
     expect(packageSchema.safeParse({ weight: 0, height: 15, width: 25, length: 35 }).success).toBe(false);
   });
   it("remove serviços indisponíveis e converte reais para centavos", () => {
@@ -16,6 +16,10 @@ describe("SuperFrete", () => {
     expect(options.map((o) => o.id)).toEqual([1, 2]);
     expect(options[0]?.price_cents).toBe(2150);
     expect(options[0]?.days_max).toBe(6);
+  });
+  it("não trata preços ausentes ou nulos como frete grátis", () => {
+    expect(normalizeShippingQuotes([{ id: 1, name: "PAC", company: { name: "Correios" }, price: null }], 19990)).toEqual([]);
+    expect(normalizeShippingQuotes([{ id: 1, name: "PAC", company: { name: "Correios" }, price: "" }], 19990)).toEqual([]);
   });
   it("preserva frete grátis a partir de R$ 299", () => {
     expect(normalizeShippingQuotes(quotes, 29899)[0]?.price_cents).toBe(2150);

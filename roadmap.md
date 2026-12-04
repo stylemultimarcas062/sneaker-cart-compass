@@ -14,8 +14,10 @@
 - [ ] Fotos dos produtos: o dono adiciona pelo painel
 - [ ] Pagamento online via AppMax: aguardando criação da conta e credenciais do lojista
 - [x] Remover boleto do checkout e impedir novos pedidos nessa modalidade
-- [ ] Integrar cotação e seleção de frete SuperFrete, com validação do valor no pedido — depende da conexão SuperFrete, CEP de origem e medidas reais
-- [ ] Conectar SuperFrete e configurar CEP de origem e medidas reais (aguardando lojista)
+- [x] Integrar cotação e seleção de frete SuperFrete, com validação do valor no pedido
+- [x] Conectar SuperFrete e configurar CEP de origem e medidas reais
+- [x] Verificar cotação real, mudança de CEP/quantidade, frete grátis e pedido no painel com conta temporária; remover dados de teste
+- [ ] Publicar alterações de SuperFrete — aguardando nova solicitação de publicação
 
 - [x] Informar o endereço atual da loja
 

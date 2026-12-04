@@ -33,7 +33,7 @@ export type ShippingResult = { enabled: boolean; options: ShippingOption[]; erro
 const quoteSchema = z.object({
   id: z.number().int().positive(), name: z.string(),
   company: z.object({ name: z.string() }),
-  price: z.coerce.number().finite().nonnegative(),
+  price: z.union([z.number(), z.string().regex(/^\d+(\.\d+)?$/).transform(Number)]).pipe(z.number().finite().nonnegative()),
   delivery_time: z.number().int().nonnegative().optional(),
   delivery_range: z.object({ min: z.number().int().nonnegative(), max: z.number().int().nonnegative() }).optional(),
   error: z.unknown().optional(), has_error: z.boolean().optional(),
