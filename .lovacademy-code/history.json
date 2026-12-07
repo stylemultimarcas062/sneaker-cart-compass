@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T15:49:02.356Z",
+  "updated_at": "2026-12-07T16:00:06.200Z",
   "messages": [
     {
       "role": "user",
@@ -10,6 +10,15 @@
     {
       "role": "assistant",
       "text": "A integração com a SuperFrete já está implementada: a loja permite configurar a conexão e os dados de embalagem no painel, consulta opções de frete no checkout e recalcula a opção escolhida ao criar o pedido. Para ativar, configure CEP de origem, e-mail e medidas em Configurações da loja e habilite os envios. A conexão também depende de `LOVABLE_API_KEY` e `UDC_SUPERFRETE_API_KEY` configuradas nos Secrets do projeto. Não há alteração de código necessária.\n\nNenhuma alteração foi publicada no GitHub."
+    },
+    {
+      "role": "user",
+      "text": "O SUPER FRENTE JA ESTA INTEGRADO EM MEU SITE ?",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Sim. Pelo código compartilhado, a integração com a SuperFrete está conectada às configurações da loja e ao cálculo de frete no checkout. Para funcionar, é preciso ativar os envios e configurar os dados necessários e os Secrets do projeto.\n\nNão consigo confirmar os detalhes da chamada à API porque o conteúdo de `src/lib/shipping.server.ts` não foi incluído aqui."
     }
   ]
 }
