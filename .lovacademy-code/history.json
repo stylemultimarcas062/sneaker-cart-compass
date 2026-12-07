@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-07T15:49:02.356Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "QUERO QUE INTEGRE O SUPER FRETE",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "A integração com a SuperFrete já está implementada: a loja permite configurar a conexão e os dados de embalagem no painel, consulta opções de frete no checkout e recalcula a opção escolhida ao criar o pedido. Para ativar, configure CEP de origem, e-mail e medidas em Configurações da loja e habilite os envios. A conexão também depende de `LOVABLE_API_KEY` e `UDC_SUPERFRETE_API_KEY` configuradas nos Secrets do projeto. Não há alteração de código necessária.\n\nNenhuma alteração foi publicada no GitHub."
+    }
+  ]
+}
