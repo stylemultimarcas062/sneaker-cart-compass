@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T16:03:18.628Z",
+  "updated_at": "2026-12-07T16:04:10.277Z",
   "messages": [
     {
       "role": "user",
@@ -37,6 +37,15 @@
     {
       "role": "assistant",
       "text": "O painel já tem a aba **Produtos** para editar nome, categoria, preços, fotos, tamanhos, descrição, embalagem, ordem e visibilidade. **Aparência e ofertas** permite trocar as cores e configurar o order bump; **Configurações** reúne dados da loja, pixels e frete. O checkout já mostra um relógio de 15 minutos, com opção de reiniciar quando o tempo acabar. Não alterei arquivos porque esses recursos já estão implementados no código enviado.\n\nNenhuma alteração foi publicada no GitHub."
+    },
+    {
+      "role": "user",
+      "text": "ME MANDA O LINK DO PAINEL",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Não consigo identificar o link do painel pelo contexto disponível. Envie o endereço público da sua loja ou do projeto na Lovable para eu indicar o caminho correto."
     }
   ]
 }
