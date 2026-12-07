@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T16:04:10.277Z",
+  "updated_at": "2026-12-07T16:06:07.858Z",
   "messages": [
     {
       "role": "user",
@@ -46,6 +46,15 @@
     {
       "role": "assistant",
       "text": "Não consigo identificar o link do painel pelo contexto disponível. Envie o endereço público da sua loja ou do projeto na Lovable para eu indicar o caminho correto."
+    },
+    {
+      "role": "user",
+      "text": "COMO DEIXO PLUBLICAQ",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Para publicar pela **Lovable**, abra seu projeto e clique em **Publish** no canto superior direito. Depois, escolha ou confirme o endereço do site e conclua a publicação. A Lovable mostrará o link público para você compartilhar.\n\nSe você quis dizer deixar o **painel administrativo** público, diga se quer que qualquer pessoa possa acessá-lo ou apenas você — isso muda a configuração de segurança."
     }
   ]
 }
