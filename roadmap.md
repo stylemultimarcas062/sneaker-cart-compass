@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Connect SuperFrete fresh in the new workspace
+- [x] Connect SuperFrete fresh in the new workspace
 - [x] Round orange favicon with transparent surroundings, verified in the browser
 - [x] Destacar e priorizar entrega expressa de 1 a 3 dias úteis quando disponível na cotação por CEP; manter prazos reais e informar indisponibilidade
 - [x] Loja Style Multimarcas (produtos, carrinho, checkout)
