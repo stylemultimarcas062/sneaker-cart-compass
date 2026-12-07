@@ -20,7 +20,7 @@ export const getProduct = createServerFn({ method: "GET" })
   });
 
 export const getSettings = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await supabaseAdmin.from("settings").select("store_name,whatsapp,whatsapp_secondary,announcement,meta_pixel_id,google_tag_id,tiktok_pixel_id").eq("id", 1).single();
+  const { data } = await supabaseAdmin.from("settings").select("store_name,whatsapp,whatsapp_secondary,announcement,meta_pixel_id,google_tag_id,tiktok_pixel_id,theme_primary,theme_accent,bump_enabled,bump_product_id,bump_title,bump_text").eq("id", 1).single();
   return data;
 });
 

@@ -210,6 +210,10 @@ export type Database = {
       settings: {
         Row: {
           announcement: string
+          bump_enabled: boolean
+          bump_product_id: string | null
+          bump_text: string
+          bump_title: string
           google_tag_id: string
           id: number
           meta_pixel_id: string
@@ -221,6 +225,8 @@ export type Database = {
           shipping_weight_kg: number | null
           shipping_width_cm: number | null
           store_name: string
+          theme_accent: string
+          theme_primary: string
           tiktok_pixel_id: string
           updated_at: string
           whatsapp: string
@@ -229,6 +235,10 @@ export type Database = {
         ComputedFields: never
         Insert: {
           announcement?: string
+          bump_enabled?: boolean
+          bump_product_id?: string | null
+          bump_text?: string
+          bump_title?: string
           google_tag_id?: string
           id?: number
           meta_pixel_id?: string
@@ -240,6 +250,8 @@ export type Database = {
           shipping_weight_kg?: number | null
           shipping_width_cm?: number | null
           store_name?: string
+          theme_accent?: string
+          theme_primary?: string
           tiktok_pixel_id?: string
           updated_at?: string
           whatsapp?: string
@@ -247,6 +259,10 @@ export type Database = {
         }
         Update: {
           announcement?: string
+          bump_enabled?: boolean
+          bump_product_id?: string | null
+          bump_text?: string
+          bump_title?: string
           google_tag_id?: string
           id?: number
           meta_pixel_id?: string
@@ -258,6 +274,8 @@ export type Database = {
           shipping_weight_kg?: number | null
           shipping_width_cm?: number | null
           store_name?: string
+          theme_accent?: string
+          theme_primary?: string
           tiktok_pixel_id?: string
           updated_at?: string
           whatsapp?: string

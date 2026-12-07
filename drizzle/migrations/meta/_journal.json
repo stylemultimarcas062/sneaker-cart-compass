@@ -36,6 +36,13 @@
       "when": 1796361197504,
       "tag": "0004_add_superfrete_checkout_shipping",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796659122291,
+      "tag": "0005_store_customization_and_order_bump",
+      "breakpoints": true
     }
   ]
 }

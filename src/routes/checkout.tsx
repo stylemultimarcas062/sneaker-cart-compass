@@ -7,6 +7,8 @@ import { Check, CheckCircle2, CreditCard, Loader2, Lock, MessageCircle, Minus, P
 import { StoreLayout } from "@/components/store/Layout";
 import { ProductImage } from "@/components/store/ProductImage";
 import { ShippingOptions } from "@/components/store/ShippingOptions";
+import { CheckoutTimer, useCheckoutTimer } from "@/components/store/CheckoutTimer";
+import { OrderBump } from "@/components/store/OrderBump";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -61,6 +63,7 @@ function Checkout() {
   const [cepState, setCepState] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [method, setMethod] = useState<PaymentMethod>("pix");
   const [done, setDone] = useState<{ number: number; total_cents: number; method: string } | null>(null);
+  const timer = useCheckoutTimer();
   const place = useServerFn(placeOrder);
   const getQuotes = useServerFn(getShippingQuotes);
   const quoteItems = items.map(({ productId, size, qty }) => ({ productId, size, qty }));
@@ -112,7 +115,7 @@ function Checkout() {
       return place({ data: { customer_name: f.customer_name, email: f.email, phone: f.phone, cep: maskCep(f.cep), address, city: f.city, state: f.state.toUpperCase(), sessionId, payment_method: method, items: quoteItems,
         ...(selectedShipping ? { shipping_service_id: selectedShipping.id, shipping_expected_cents: selectedShipping.price_cents } : {}) } });
     },
-    onSuccess: (o) => { track("Purchase", o.total_cents); setDone({ ...o, method }); clear(); window.scrollTo({ top: 0 }); },
+    onSuccess: (o) => { timer.finish(); track("Purchase", o.total_cents); setDone({ ...o, method }); clear(); window.scrollTo({ top: 0 }); },
     onError: (error) => { toast.error(error instanceof Error ? error.message : "Não foi possível finalizar. Tente novamente."); void shippingQuery.refetch(); },
   });
 
@@ -132,6 +135,7 @@ function Checkout() {
       toast.error("Preencha os campos destacados.");
       return;
     }
+    if (timer.expired) { toast.error("O tempo para pagamento acabou. Reinicie para continuar."); return; }
     if (shippingBlocked) { toast.error(shippingError ?? "Escolha uma opção de envio para continuar."); return; }
     m.mutate();
   };
@@ -174,6 +178,7 @@ function Checkout() {
           <h1 className="font-display text-4xl sm:text-5xl">Finalizar <span className="text-primary">compra</span></h1>
           <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground"><Lock className="h-4 w-4 text-primary" /> Compra segura</span>
         </div>
+        <div className="mb-6"><CheckoutTimer seconds={timer.seconds} expired={timer.expired} onRestart={timer.restart} /></div>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           <form id="checkout-form" noValidate className="space-y-4" onSubmit={submit}>
             <section className="space-y-3 rounded-lg border border-border bg-card p-5">
@@ -217,6 +222,7 @@ function Checkout() {
                   </label>
                 ))}
               </div>
+              <OrderBump />
               <p className="text-xs text-muted-foreground">Após confirmar, você recebe o pagamento pelo WhatsApp da loja.</p>
             </section>
 

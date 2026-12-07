@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { LayoutDashboard, ShoppingCart, Package, Settings, Receipt, LogOut, ExternalLink } from "lucide-react";
+import { LayoutDashboard, ShoppingCart, Package, Palette, Settings, Receipt, LogOut, ExternalLink } from "lucide-react";
 import logo from "@/assets/style-multimarcas-logo-oficial.jpg.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAdmin } from "@/lib/use-admin";
@@ -51,6 +51,7 @@ const nav = [
   { to: "/admin/pedidos", label: "Pedidos", icon: Receipt },
   { to: "/admin/carrinhos", label: "Carrinhos", icon: ShoppingCart },
   { to: "/admin/produtos", label: "Produtos", icon: Package },
+  { to: "/admin/aparencia", label: "Aparência e ofertas", icon: Palette },
   { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
 ] as const;
 

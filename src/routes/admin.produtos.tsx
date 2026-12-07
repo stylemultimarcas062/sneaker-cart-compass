@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ProductImage } from "@/components/store/ProductImage";
+import { ProductPhotoUpload } from "@/components/store/ProductPhotoUpload";
 import { shippingFields, shippingFormValues, shippingRowValues, type ShippingField } from "@/lib/shipping";
 
 export const Route = createFileRoute("/admin/produtos")({
@@ -75,7 +76,8 @@ function Products() {
             {groups.length > 0 && <div><Label htmlFor="pgroup">Grupo</Label><select id="pgroup" className={selectClass} value={form.category_group} onChange={(event) => setForm({ ...form, category_group: event.target.value, model: "" })}><option value="">Sem grupo</option>{groups.map((group) => <option key={group.slug} value={group.slug}>{group.label}</option>)}</select></div>}
             {models.length > 0 && <div><Label htmlFor="pmodel">Modelo ou subcategoria</Label><select id="pmodel" className={selectClass} value={form.model} onChange={(event) => setForm({ ...form, model: event.target.value })}><option value="">Sem modelo</option>{models.map((model) => <option key={model.slug} value={model.slug}>{model.label}</option>)}</select></div>}
             <div className="grid grid-cols-2 gap-3"><div><Label htmlFor="pp">Preço (R$)</Label><Input id="pp" value={form.price} onChange={(event) => setForm({ ...form, price: event.target.value })} placeholder="199,90" required /></div><div><Label htmlFor="pc">Preço “de” (R$)</Label><Input id="pc" value={form.compare} onChange={(event) => setForm({ ...form, compare: event.target.value })} placeholder="280,00" /></div></div>
-            <div><Label htmlFor="pi">Link da foto</Label><Input id="pi" value={form.image_url} onChange={(event) => setForm({ ...form, image_url: event.target.value })} placeholder="https://..." /></div>
+            <div className="space-y-2"><Label>Foto do produto</Label>{form.image_url && <div className="h-32 w-32 overflow-hidden rounded border border-border"><ProductImage src={form.image_url} alt={form.name} /></div>}<ProductPhotoUpload onUploaded={(url) => setForm((current) => current && { ...current, image_url: url })} /></div>
+            <div><Label htmlFor="pi">Ou cole o link da foto</Label><Input id="pi" value={form.image_url} onChange={(event) => setForm({ ...form, image_url: event.target.value })} placeholder="https://..." /></div>
             <div><Label htmlFor="ps">Tamanhos (separados por vírgula)</Label><Input id="ps" value={form.sizes} onChange={(event) => setForm({ ...form, sizes: event.target.value })} /></div>
             <div><Label htmlFor="pd">Descrição</Label><Textarea id="pd" rows={4} value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></div>
             <fieldset className="space-y-3 border-t border-border pt-3"><legend className="text-sm font-medium">Embalagem para envio</legend><div className="grid grid-cols-2 gap-3">{shippingFields.map(([key, label]) => <div key={key}><Label htmlFor={`product-${key}`}>{label}</Label><Input id={`product-${key}`} type="number" min={key === "shipping_weight_kg" ? "0.001" : "1"} step="any" placeholder="Padrão da loja" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} /></div>)}</div></fieldset>

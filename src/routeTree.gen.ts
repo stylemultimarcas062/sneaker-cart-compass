@@ -20,6 +20,7 @@ import { Route as PromocoesRouteImport } from './routes/promocoes'
 import { Route as TenisRouteImport } from './routes/tenis'
 import { Route as TrocasEDevolucoesRouteImport } from './routes/trocas-e-devolucoes'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAparenciaRouteImport } from './routes/admin.aparencia'
 import { Route as AdminCarrinhosRouteImport } from './routes/admin.carrinhos'
 import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminPedidosRouteImport } from './routes/admin.pedidos'
@@ -83,6 +84,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAparenciaRoute = AdminAparenciaRouteImport.update({
+  id: '/aparencia',
+  path: '/aparencia',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminCarrinhosRoute = AdminCarrinhosRouteImport.update({
   id: '/carrinhos',
   path: '/carrinhos',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/promocoes': typeof PromocoesRoute
   '/tenis': typeof TenisRoute
   '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
+  '/admin/aparencia': typeof AdminAparenciaRoute
   '/admin/carrinhos': typeof AdminCarrinhosRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/pedidos': typeof AdminPedidosRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/promocoes': typeof PromocoesRoute
   '/tenis': typeof TenisRoute
   '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
+  '/admin/aparencia': typeof AdminAparenciaRoute
   '/admin/carrinhos': typeof AdminCarrinhosRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/pedidos': typeof AdminPedidosRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/promocoes': typeof PromocoesRoute
   '/tenis': typeof TenisRoute
   '/trocas-e-devolucoes': typeof TrocasEDevolucoesRoute
+  '/admin/aparencia': typeof AdminAparenciaRoute
   '/admin/carrinhos': typeof AdminCarrinhosRoute
   '/admin/configuracoes': typeof AdminConfiguracoesRoute
   '/admin/pedidos': typeof AdminPedidosRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/promocoes'
     | '/tenis'
     | '/trocas-e-devolucoes'
+    | '/admin/aparencia'
     | '/admin/carrinhos'
     | '/admin/configuracoes'
     | '/admin/pedidos'
@@ -212,6 +222,7 @@ export interface FileRouteTypes {
     | '/promocoes'
     | '/tenis'
     | '/trocas-e-devolucoes'
+    | '/admin/aparencia'
     | '/admin/carrinhos'
     | '/admin/configuracoes'
     | '/admin/pedidos'
@@ -232,6 +243,7 @@ export interface FileRouteTypes {
     | '/promocoes'
     | '/tenis'
     | '/trocas-e-devolucoes'
+    | '/admin/aparencia'
     | '/admin/carrinhos'
     | '/admin/configuracoes'
     | '/admin/pedidos'
@@ -337,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/aparencia': {
+      id: '/admin/aparencia'
+      path: '/aparencia'
+      fullPath: '/admin/aparencia'
+      preLoaderRoute: typeof AdminAparenciaRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/carrinhos': {
       id: '/admin/carrinhos'
       path: '/carrinhos'
@@ -390,6 +409,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminAparenciaRoute: typeof AdminAparenciaRoute
   AdminCarrinhosRoute: typeof AdminCarrinhosRoute
   AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
   AdminPedidosRoute: typeof AdminPedidosRoute
@@ -398,6 +418,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAparenciaRoute: AdminAparenciaRoute,
   AdminCarrinhosRoute: AdminCarrinhosRoute,
   AdminConfiguracoesRoute: AdminConfiguracoesRoute,
   AdminPedidosRoute: AdminPedidosRoute,
